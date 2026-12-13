@@ -363,7 +363,7 @@ def build_country_pool(raw, country, top_n, min_main, tcp_only):
     # from the others, up to TOP_N+CAND_EXTRA total. (Countries with few or no
     # public-vpn nodes used to silently lose up to 6 candidate slots here.)
     cand_n = top_n + CAND_EXTRA
-    picked_pub = pub[:min(6, cand_n)]
+    picked_pub = []  # local change: exclude public-vpn relays, residential only
     rows = picked_pub + oth[:cand_n - len(picked_pub)]
     rows.sort(key=lambda x: -x[0])
 
